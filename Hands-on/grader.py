@@ -5,9 +5,28 @@ import numpy as np
 
 def create_circuit(qc: QuantumCircuit):
     circuit_correct = QuantumCircuit(1)
+    circuit_correct.h(0)
     circuit_correct.x(0)
     circuit_correct.h(0)
-    circuit_correct.z(0)
+
+    if qc == circuit_correct:
+        print("正解です！")
+    else:
+        print("不正解です...")
+
+def create_circuit_from_circle(qc: QuantumCircuit):
+    circuit_correct = QuantumCircuit(1)
+    circuit_correct.x(0)
+
+    if qc == circuit_correct:
+        print("正解です！")
+    else:
+        print("不正解です...")
+
+def grade_2qubit1(qc: QuantumCircuit):
+    circuit_correct = QuantumCircuit(2)
+    circuit_correct.h(0)
+    circuit_correct.h(1)
 
     if qc == circuit_correct:
         print("正解です！")
@@ -90,6 +109,21 @@ def grade_equal_superposition_amplitude2(qc: QuantumCircuit):
     # 確率振幅を比較
     if np.abs(amplitudes[0])**2==np.abs(amplitudes_correct[0])**2 and np.abs(amplitudes[1])**2==np.abs(amplitudes_correct[1])**2 and np.abs(amplitudes[2])**2==np.abs(amplitudes_correct[2])**2 and np.abs(amplitudes[3])**2==np.abs(amplitudes_correct[3])**2 :
         print("正解です！他にも解答はあります！いろんなゲートを作用させてみよう！")
+    else:
+        print("不正解です...")
+
+def grade_bell(qc: QuantumCircuit):
+    psi = Statevector.from_instruction(qc)
+    amplitudes = psi.data  # array([a0, a1, a2, a3])
+
+    circuit_correct = QuantumCircuit(2)
+    circuit_correct.h(0)
+    circuit_correct.cx(0, 1)
+    psi_correct = Statevector.from_instruction(circuit_correct)
+    amplitudes_correct = psi_correct.data 
+
+    if amplitudes[0]==amplitudes_correct[0] and amplitudes[1]==amplitudes_correct[1] and amplitudes[2]==amplitudes_correct[2] and amplitudes[3]==amplitudes_correct[3]:
+        print("正解です！")
     else:
         print("不正解です...")
 
